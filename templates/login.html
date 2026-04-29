@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CrimTrack | Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="dark login-body">
+  <div class="login-wrap">
+    <div class="login-shield">
+      <svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#3b82f6" stroke-width="2">
+        <path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/>
+        <path d="M12 8v4M12 16h.01"/>
+      </svg>
+    </div>
+    <h1 class="login-title">CrimTrack</h1>
+    <p class="login-tag">Predict. Track. Catch.</p>
+    <p class="login-sub">Criminal Movement Prediction System — Karnataka CID</p>
+
+    <div class="station-grid">
+      {% for sid, st in stations.items() %}
+      <div class="station-card" data-station="{{ sid }}" style="border-left-color: {{ st.color }}">
+        <div class="station-name">{{ st.name }}</div>
+        <div class="station-zone">Zone: {{ st.zone }}</div>
+        <div class="station-meta">
+          <span class="dot" style="background: {{ st.color }}"></span>
+          <span class="lbl">Active Suspects:</span>
+          <span class="val val-orange">{{ {'yelahanka':1,'hebbal':1,'koramangala':1,'cid':3}[sid] }}</span>
+          <span class="lbl right">Alerts:</span>
+          <span class="val val-orange">{{ {'yelahanka':2,'hebbal':1,'koramangala':3,'cid':6}[sid] }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="select-block">
+      <label>Public Access</label>
+      <button class="btn-primary" id="enterDash">Enter Public Dashboard →</button>
+    </div>
+
+    <div class="cid-block">
+      <div class="cid-title">🛡 POLICE / CID — Classified Access</div>
+      <div class="cid-sub">Full administrative access to tracking and prediction</div>
+      <button class="btn-cid" id="enterCID">Enter as CID Officer →</button>
+    </div>
+
+    <div class="public-block">
+      <a class="public-link" href="/wanted">🚨 Public Wanted List</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('enterDash').onclick = () => {
+      window.location = '/public-dashboard';
+    };
+    document.getElementById('enterCID').onclick = () => {
+      window.location = '/cid-login';
+    };
+  </script>
+</body>
+</html>

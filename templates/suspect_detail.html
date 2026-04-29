@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Suspect Details — CrimTrack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <style>
+    .detail-wrap { max-width: 800px; margin: 40px auto; padding: 20px; }
+    .detail-card { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: grid; grid-template-columns: 320px 1fr; }
+    .detail-photo { background: #1a2233; display: flex; align-items: center; justify-content: center; position: relative; }
+    .photo-placeholder { font-size: 80px; font-weight: 800; color: #fff; opacity: 0.8; }
+    .risk-tag { position: absolute; top: 15px; left: 15px; padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; }
+    
+    .detail-body { padding: 40px; }
+    .detail-name { font-size: 32px; font-weight: 800; margin: 0 0 10px; }
+    .detail-crime { font-size: 14px; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 25px; }
+    
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; }
+    .grid-item span { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+    .grid-item b { font-size: 16px; color: var(--text); }
+    
+    .detail-desc { color: var(--muted); line-height: 1.6; margin-bottom: 40px; font-size: 15px; }
+    
+    .btn-row { display: flex; gap: 15px; }
+    @media (max-width: 700px) {
+      .detail-card { grid-template-columns: 1fr; }
+      .detail-photo { height: 250px; }
+    }
+  </style>
+</head>
+<body class="dark overflow-auto">
+  <div class="detail-wrap">
+    <div class="report-top">
+      <a href="/wanted" class="back">← Back to List</a>
+      <div class="brand-r">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3b82f6" stroke-width="2">
+          <path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/>
+        </svg>
+        Intelligence Profile
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <div class="detail-photo" style="background: {{ s.avatar_color|default('#1a2233') }}">
+        <div class="photo-placeholder">{{ s.initials }}</div>
+        <span class="risk-tag {{ s.risk_level|lower }}">{{ s.risk_level }} Risk</span>
+      </div>
+      <div class="detail-body">
+        <h1 class="detail-name">{{ s.name }}</h1>
+        <div class="detail-crime">{{ s.crime_type }}</div>
+        
+        <div class="detail-grid">
+          <div class="grid-item"><span>Age</span><b>{{ s.age|default('N/A') }}</b></div>
+          <div class="grid-item"><span>Status</span><b>{{ s.status }}</b></div>
+          <div class="grid-item"><span>Last Seen</span><b>{{ s.last_seen }}</b></div>
+          <div class="grid-item"><span>Time</span><b>{{ s.last_seen_time|default('N/A') }}</b></div>
+        </div>
+
+        <div class="detail-desc">
+          {% if s.path_summary %}
+            {{ s.path_summary }}
+          {% else %}
+            Subject wanted in connection with {{ s.crime_type }}. Last confirmed sighting in the {{ s.last_seen }} area. Highly dangerous — do not approach. Use the anonymous tip line to report sightings.
+          {% endif %}
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary big" style="flex:1" onclick="reportThis('{{ s.id }}')">Report This Person →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function reportThis(id) {
+      localStorage.setItem("selectedSuspect", id);
+      window.location.href = "/report";
+    }
+    
+    // Theme application
+    const theme = localStorage.getItem("theme") || "dark";
+    document.body.classList.add(theme);
+  </script>
+</body>
+</html>

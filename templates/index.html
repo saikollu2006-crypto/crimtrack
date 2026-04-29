@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CrimTrack | {{ station.name }}</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="dark role-{{ role }}"
+      data-role="{{ role }}"
+      data-station="{{ station.id }}"
+      data-station-name="{{ station.name }}"
+      data-station-color="{{ station.color }}"
+      data-center-lat="{{ station.center[0] }}"
+      data-center-lng="{{ station.center[1] }}"
+      data-bound-sw-lat="{{ station.bounds[0][0] }}"
+      data-bound-sw-lng="{{ station.bounds[0][1] }}"
+      data-bound-ne-lat="{{ station.bounds[1][0] }}"
+      data-bound-ne-lng="{{ station.bounds[1][1] }}">
+
+<div id="offlineBanner" class="offline-banner hidden">⚠ Offline — API unreachable. Showing cached data.</div>
+
+<header class="topnav">
+  <div class="brand">
+    <button id="navBack" class="btn-back-nav" title="Back to Registry" onclick="window.location.href='/'">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      {% if role == 'public' %}Exit{% else %}Back{% endif %}
+    </button>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3b82f6" stroke-width="2">
+      <path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/>
+    </svg>
+    <span>{% if role == 'public' %}Public Safety Portal{% else %}CrimTrack{% endif %}</span>
+    <span class="station-pill" id="stationPill">
+      {% if station.id == 'cid' %}CID HQ — Full Access{% else %}{{ station.name }}{% endif %}
+    </span>
+    
+    {% if role == 'police' %}
+    <div class="menu-dropdown">
+      <button class="btn-menu" id="menuBtn">Menu <small>▾</small></button>
+      <div class="dropdown-content" id="menuContent">
+        <a href="#" onclick="showView('dashboard')">Dashboard</a>
+        <a href="#" onclick="showView('intelligence')">Intelligence Feed</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  <div class="searchbar">
+    <select id="stationFilter" class="station-filter-top">
+      <option value="cid">All Stations</option>
+      <option value="yelahanka">Yelahanka</option>
+      <option value="hebbal">Hebbal</option>
+      <option value="koramangala">Koramangala</option>
+    </select>
+    <input id="searchInput" placeholder="Search suspect or location..." />
+    <button id="searchBtn">🔍</button>
+    <button id="heatToggle" class="btn-dark" style="margin-left:10px;">🔥 Heatmap</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="lbl">Suspects:</span> <span class="val" id="statSuspects">3</span></div>
+    <div class="stat"><span class="lbl red">High Risk:</span> <span class="val red" id="statHigh">2</span></div>
+    <div class="stat"><span class="lbl orange">Alerts:</span> <span class="val orange" id="statAlerts">6</span></div>
+    <div class="stat"><span class="lbl blue">Tips:</span> <span class="val blue" id="statTips">1</span></div>
+    <div class="stat clock" id="clock">22:04:44</div>
+    <div class="stat shift" id="shift">Night Shift 🌙</div>
+    {% if role == 'police' %}
+    <button class="btn-sim" id="simulateTip">▶ Simulate Tip</button>
+    <button class="btn-public" onclick="window.location.href='/logout'">Logout ⏻</button>
+    {% endif %}
+    {% if role == 'public' %}
+    <button class="btn-public" onclick="window.location.href='/report'">Public Report →</button>
+    {% endif %}
+    <button class="btn-mode" id="modeToggle" title="Toggle theme">☀</button>
+  </div>
+</header>
+
+<div id="dashboardContainer">
+  <div class="layout">
+    <aside class="left-panel">
+      {% if role == 'police' %}
+      <div class="tabs" id="suspectTabs"></div>
+      {% else %}
+      <!-- Public Portal Sidebar -->
+      <div class="public-portal-header">
+        <h2 class="portal-title">Safety Portal</h2>
+        <p class="portal-sub">Bengaluru Public Security</p>
+      </div>
+      
+      <div class="portal-actions">
+        <button class="btn-primary big" onclick="window.location.href='/report'">
+          <span class="icon">📢</span> Report Suspicious Activity
+        </button>
+        <button class="btn-blue big" onclick="window.location.href='/wanted'">
+          <span class="icon">🚨</span> View Wanted List
+        </button>
+      </div>
+
+      <div class="block">
+        <div class="lbl small">WANTED PREVIEW</div>
+        <div id="publicSuspectList" class="public-suspect-grid">
+          <!-- Rendered by JS -->
+        </div>
+        <button class="btn-ghost full" onclick="window.location.href='/wanted'">View All Suspects →</button>
+      </div>
+      {% endif %}
+
+      <div class="suspect-info" id="suspectInfo" {% if role == 'public' %}style="display:none"{% endif %}></div>
+
+      {% if role == 'police' %}
+      <div class="block">
+        <label class="lbl small">Status</label>
+        <select id="statusSelect" class="status-select">
+          <option>Being Tracked</option>
+          <option>Absconding</option>
+          <option>Arrested</option>
+        </select>
+      </div>
+      {% endif %}
+
+      <div class="meta-row"><span>Last Seen:</span><b id="lastSeen">—</b></div>
+      <div class="meta-row"><span>Time:</span><b id="lastTime">—</b></div>
+      <div class="meta-row"><span>Public Tips:</span> <span class="tip-pill" id="tipCount">0 Tips</span></div>
+
+      <div class="block">
+        <div class="lbl small">KNOWN ACCOMPLICES</div>
+        <div id="accomplices"></div>
+      </div>
+
+      <!-- ACTION BUTTONS — always visible -->
+      <div class="action-stack">
+        {% if role == 'police' %}
+        <button class="btn-green big" id="playBtn">▶ Play Movement</button>
+        <div class="speed-row">
+          <button class="speed active" data-spd="1">1x</button>
+          <button class="speed" data-spd="2">2x</button>
+          <button class="speed" data-spd="4">4x</button>
+          <button class="speed" id="pauseBtn">⏸</button>
+          <button class="speed" id="resetBtn">⟲</button>
+        </div>
+        <button class="btn-dark" id="printFIR">🖨 Print FIR</button>
+        <button class="btn-dark" id="exportCSV">⬇ Export CSV</button>
+        {% else %}
+        <button class="btn-blue big" onclick="window.location.href='/wanted'">🚨 View Wanted List</button>
+        <button class="btn-dark" onclick="window.location.href='/report'">📢 Report Sighting</button>
+        {% endif %}
+      </div>
+
+      <div class="block ai-block">
+        {% if role == 'police' %}
+        <div class="lbl small">AI PREDICTION</div>
+        <div class="pred-place" id="predPlace">—</div>
+        <div class="pred-bar"><div class="pred-fill" id="predFill"></div></div>
+        <div class="pred-conf" id="predConf">—</div>
+        <div class="pred-reason" id="predReason">—</div>
+        <div class="pred-meta" id="predMeta">—</div>
+        <button class="btn-blue" id="notifyBtn">📡 Notify Officers</button>
+        {% else %}
+        <div class="lbl small">SAFETY ADVISORY</div>
+        <div class="pred-reason">Danger zones are marked in red on the map. Avoid these areas during night hours. Reported sightings update in real-time.</div>
+        {% endif %}
+      </div>
+    </aside>
+
+    <main class="map-wrap">
+      <div class="map-controls">
+        {% if role == 'police' %}
+        <button class="map-tab active" data-layer="trail">Trail</button>
+        {% endif %}
+        <button class="map-tab" data-layer="heatmap">Heatmap</button>
+        {% if role == 'police' %}
+        <button class="map-tab active" data-layer="prediction">Prediction</button>
+        <button class="map-tab active" data-layer="tips">Tips</button>
+        {% endif %}
+        <button class="map-tab active" data-layer="zones">Zones</button>
+      </div>
+      <div id="map"></div>
+    </main>
+
+    <aside class="right-panel">
+      <div class="alerts-head">
+        <div>
+          <div class="al-title">Live</div>
+          <div class="al-sub">Alerts</div>
+        </div>
+        <div class="al-bar"><span id="alCount">0</span></div>
+      </div>
+      <div class="alerts-feed" id="alertsFeed"></div>
+    </aside>
+  </div>
+
+  <div class="timeline-wrap" id="timelineWrap">
+    <div class="tl-head" id="tlToggle">
+      <span>🕒 Crime Timeline</span>
+      <span class="tl-hint">Press T to toggle</span>
+    </div>
+    <div class="tl-body" id="tlBody">
+      <canvas id="timelineChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- INTELLIGENCE FEED SECTION -->
+<div id="intelligenceSection" class="full-section" style="display:none">
+  <div class="section-header">
+    <div>
+      <h1 class="login-title" style="font-size: 28px; text-align: left; margin: 0;">Anonymous Intelligence Feed</h1>
+      <p class="login-sub" style="text-align: left; margin: 4px 0 20px;">Detailed log of all public tips and intelligence reports.</p>
+    </div>
+    <button class="btn-dark" onclick="showView('dashboard')" style="padding: 10px 20px;">← Back to Dashboard</button>
+  </div>
+  
+  <div class="table-wrap">
+    <table class="intel-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Timestamp</th>
+          <th>Type</th>
+          <th>Location</th>
+          <th>Severity</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody id="intelTableBody">
+        <!-- Dynamically loaded -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/simulate.js') }}"></script>
+</body>
+</html>

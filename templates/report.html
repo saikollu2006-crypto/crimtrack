@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Report a Tip — CrimTrack</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="report-body">
+  <div class="report-wrap">
+    <div class="report-top">
+      <a href="/informer" class="back">← Back</a>
+      <div class="brand-r">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3b82f6" stroke-width="2">
+          <path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/>
+        </svg>
+        CrimTrack Tip Line
+      </div>
+    </div>
+    <h1 class="report-title">Report Suspicious Activity</h1>
+    <div class="anon-pill">🔒 Your identity is 100% anonymous</div>
+    <p class="report-sub">We never collect your name, phone number, IP, or location. Your tip helps protect your community.</p>
+
+    <div class="section-head">
+      <span>WANTED — RECOGNISE ANYONE?</span>
+      <span class="hint">Tap a card to auto-fill</span>
+    </div>
+    <div class="wanted-grid" id="wantedGrid">
+      <!-- Loaded dynamically via report.js -->
+      <div style="grid-column: 1/-1; text-align: center; color: var(--muted); padding: 20px;">Loading wanted list...</div>
+    </div>
+
+    <div class="form-card">
+      <label class="lbl">WHAT DID YOU SEE?</label>
+      <select id="activity">
+        <option value="">Choose activity...</option>
+        <option>Suspicious loitering</option>
+        <option>Drug exchange</option>
+        <option>Weapon spotted</option>
+        <option>Vehicle plate match</option>
+        <option>Cyber fraud call</option>
+        <option>Other</option>
+      </select>
+      <label class="lbl">DESCRIPTION</label>
+      <textarea id="desc" maxlength="1000" placeholder="What happened? Describe clothing, vehicle, direction of travel — never mention yourself."></textarea>
+      <div class="counter"><span id="counter">0</span>/1000</div>
+      <label class="lbl">PICK LOCATION ON MAP</label>
+      <div id="reportMap"></div>
+      <input id="locText" placeholder="Or type a place name..." />
+      <label class="lbl">URGENCY</label>
+      <div class="urgency-row">
+        <button class="urg" data-u="low">Low</button>
+        <button class="urg active" data-u="medium">Medium</button>
+        <button class="urg" data-u="high">High</button>
+        <button class="urg" data-u="critical">Critical</button>
+      </div>
+      <button class="btn-submit" id="submitTip">Submit Anonymous Tip →</button>
+      <div class="success hidden" id="successBox">
+        ✅ Tip received. Reference: <b id="tipRef"></b><br/>
+        Thank you for keeping Bengaluru safe.
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    function goBack() {
+      const role = localStorage.getItem("role") || "public";
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        if (role === "police") {
+          window.location.href = "/dashboard?station=cid&role=police";
+        } else {
+          window.location.href = "/public-dashboard";
+        }
+      }
+    }
+  </script>
+  <script src="{{ url_for('static', filename='js/report.js') }}"></script>
+</body>
+</html>

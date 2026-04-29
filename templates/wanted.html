@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wanted — CrimTrack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="dark">
+  <div class="wanted-page">
+    <div class="wp-head">
+      <a href="javascript:void(0)" class="back light" onclick="goBack()">← Back</a>
+      <h1>🚨 Public Wanted List</h1>
+      <div class="searchbar wanted-search" style="flex:1; max-width:400px; margin: 0 20px;">
+        <input id="wantedSearch" placeholder="Search by name, crime, or area..." style="width:100%;" />
+      </div>
+    </div>
+    <p class="wp-sub">If you recognise any of these individuals, do not approach them. Report anonymously.</p>
+    <div class="wanted-cards" id="wantedGrid">
+      {% for s in suspects %}
+      <div class="wanted-poster" data-name="{{ s.name }}" data-crime="{{ s.crime_type }}" data-area="{{ s.last_seen }}">
+        <div class="poster-photo">
+          <div class="blurred">{{ s.initials }}</div>
+          <span class="risk {{ s.risk_level|lower }}">{{ s.risk_level }}</span>
+        </div>
+        <div class="poster-body">
+          <h3>Subject #{{ loop.index }} — Codename Withheld</h3>
+          <div class="poster-row"><span>Crime:</span><b>{{ s.crime_type }}</b></div>
+          <div class="poster-row"><span>Last Seen Area:</span><b>{{ s.last_seen }}</b></div>
+          <button class="btn-red" onclick="selectSuspect('{{ s.id }}')">Report Sighting</button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <script>
+    function selectSuspect(id) {
+      window.location.href = "/suspect/" + id;
+    }
+
+    function goBack() {
+      window.location.href = "/";
+    }
+
+    // --- Search Logic ---
+
+    // --- Search Logic ---
+    const searchInput = document.getElementById('wantedSearch');
+    const posters = document.querySelectorAll('.wanted-poster');
+    
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase();
+      posters.forEach(p => {
+        const name = p.dataset.name.toLowerCase();
+        const crime = p.dataset.crime.toLowerCase();
+        const area = p.dataset.area.toLowerCase();
+        
+        if (name.includes(query) || crime.includes(query) || area.includes(query)) {
+          p.style.display = 'block';
+        } else {
+          p.style.display = 'none';
+        }
+      });
+    });
+
+    // --- Theme Logic ---
+    function applyTheme() {
+      const theme = localStorage.getItem("theme") || "dark";
+      document.body.classList.remove("dark", "light");
+      document.body.classList.add(theme);
+    }
+    applyTheme();
+  </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+[
+  {
+    "id": "TIP-5323",
+    "suspect_id": "arjun",
+    "activity": "Sighting",
+    "description": "Simulated tip",
+    "location": "",
+    "coords": [
+      13.094563090141431,
+      77.594171432638
+    ],
+    "urgency": "high",
+    "date": "2026-04-28T21:15:39.958385"
+  },
+  {
+    "id": "TIP-3212",
+    "suspect_id": "viper",
+    "activity": "Suspicious loitering",
+    "description": "Saw someone matching \"Viper\" — possibly Extortion. ",
+    "location": "Yelahanka",
+    "coords": [
+      12.97297731908879,
+      77.57900177072442
+    ],
+    "urgency": "medium",
+    "date": "2026-04-28T21:17:09.284666"
+  },
+  {
+    "id": "TIP-7144",
+    "suspect_id": "rajan",
+    "activity": "Sighting",
+    "description": "Simulated tip",
+    "location": "",
+    "coords": [
+      12.983298379219555,
+      77.57272679120042
+    ],
+    "urgency": "high",
+    "date": "2026-04-28T21:26:07.157606"
+  },
+  {
+    "id": "TIP-5984",
+    "suspect_id": "priya",
+    "activity": "Cyber fraud call",
+    "description": "Saw someone matching \"Ghost\" — possibly Cyber Fraud. ",
+    "location": "",
+    "coords": [
+      13.042656333994891,
+      77.59215794082843
+    ],
+    "urgency": "high",
+    "date": "2026-04-28T21:29:52.216486"
+  },
+  {
+    "id": "TIP-6790",
+    "suspect_id": "rajan",
+    "activity": "Sighting",
+    "description": "Simulated tip",
+    "location": "",
+    "coords": [
+      12.979662810226536,
+      77.5727739823299
+    ],
+    "urgency": "high",
+    "date": "2026-04-29T03:36:15.733863"
+  },
+  {
+    "id": "TIP-6403",
+    "suspect_id": "s04",
+    "activity": "Weapon spotted",
+    "description": "Saw someone matching \"Black Hawk\" — possibly Armed Robbery. ",
+    "location": "",
+    "coords": [
+      12.9716,
+      77.5946
+    ],
+    "urgency": "medium",
+    "date": "2026-04-29T03:47:18.876574"
+  },
+  {
+    "id": "TIP-8464",
+    "suspect_id": "rajan",
+    "activity": "Sighting",
+    "description": "Simulated tip",
+    "location": "",
+    "coords": [
+      12.979395168217605,
+      77.57894273634979
+    ],
+    "urgency": "high",
+    "date": "2026-04-29T03:50:11.267238"
+  },
+  {
+    "id": "TIP-4664",
+    "suspect_id": "s01",
+    "activity": "Drug exchange",
+    "description": "Saw someone matching \"Shadow\" — possibly Drug Trafficking. ",
+    "location": "",
+    "coords": [
+      12.9716,
+      77.5946
+    ],
+    "urgency": "medium",
+    "date": "2026-04-29T03:57:24.833725"
+  },
+  {
+    "id": "TIP-2835",
+    "suspect_id": "rajan",
+    "activity": "Sighting",
+    "description": "Simulated tip",
+    "location": "",
+    "coords": [
+      12.973017948170767,
+      77.56881362647454
+    ],
+    "urgency": "high",
+    "date": "2026-04-29T06:19:35.617366"
+  },
+  {
+    "id": "TIP-3494",
+    "suspect_id": "rajan",
+    "activity": "Sighting",
+    "description": "Simulated tip",
+    "location": "",
+    "coords": [
+      12.982810349581406,
+      77.57539173213198
+    ],
+    "urgency": "high",
+    "date": "2026-04-29T06:42:48.275657"
+  },
+  {
+    "id": "TIP-5658",
+    "suspect_id": "rajan",
+    "activity": "Sighting",
+    "description": "Simulated tip",
+    "location": "",
+    "coords": [
+      12.97034588980042,
+      77.56579733902235
+    ],
+    "urgency": "high",
+    "date": "2026-04-29T06:43:21.082443"
+  },
+  {
+    "id": "TIP-1092",
+    "suspect_id": "rajan",
+    "activity": "Sighting",
+    "description": "Simulated tip",
+    "location": "",
+    "coords": [
+      12.976745935664676,
+      77.57300426671378
+    ],
+    "urgency": "high",
+    "date": "2026-04-29T06:44:44.475440"
+  },
+  {
+    "id": "TIP-4511",
+    "suspect_id": "rajan",
+    "activity": "Sighting",
+    "description": "Simulated tip",
+    "location": "",
+    "coords": [
+      12.971770413429638,
+      77.56295822656378
+    ],
+    "urgency": "high",
+    "date": "2026-04-29T07:23:31.315216"
+  }
+]

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Informer Initial Report — CrimTrack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <style>
+    .informer-wrap { max-width: 900px; margin: 40px auto; padding: 20px; }
+    .informer-layout { display: grid; grid-template-columns: 300px 1fr; gap: 30px; margin-top: 20px; }
+    .suspect-preview-card { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 24px; position: sticky; top: 20px; }
+    .preview-avatar { width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; color: #fff; margin: 0 auto 16px; }
+    .preview-name { font-size: 20px; font-weight: 800; text-align: center; margin-bottom: 4px; }
+    .preview-crime { font-size: 13px; color: var(--primary); text-align: center; font-weight: 600; text-transform: uppercase; margin-bottom: 20px; }
+    .preview-row { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--border); font-size: 13px; }
+    .preview-row span { color: var(--muted); }
+    .preview-row b { color: var(--text); }
+    
+    .form-section { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 30px; }
+    .step-indicator { color: var(--primary); font-size: 12px; font-weight: 800; margin-bottom: 8px; }
+    .informer-title { font-size: 28px; font-weight: 800; margin: 0 0 10px; }
+    .informer-sub { color: var(--muted); margin-bottom: 30px; line-height: 1.5; }
+    
+    .input-group { margin-bottom: 20px; }
+    .input-label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; }
+    .input-field { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; color: var(--text); font-size: 14px; }
+    .input-field:focus { border-color: var(--primary); outline: none; }
+    
+    .btn-row { margin-top: 30px; display: flex; gap: 15px; }
+  </style>
+</head>
+<body class="dark overflow-auto">
+  <div class="informer-wrap">
+    <div class="report-top">
+      <a href="/wanted" class="back">← Back</a>
+      <div class="brand-r">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3b82f6" stroke-width="2">
+          <path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/>
+        </svg>
+        CrimTrack Informer
+      </div>
+    </div>
+
+    <div class="informer-layout">
+      <aside id="suspectSidebar">
+        <!-- Loaded via JS -->
+      </aside>
+
+      <main class="form-section">
+        <div class="step-indicator">STEP 2 OF 3</div>
+        <h1 class="informer-title">Initial Sighting Details</h1>
+        <p class="informer-sub">Please provide a quick summary of what you witnessed. You will be able to provide geographical coordinates in the next step.</p>
+
+        <div class="input-group">
+          <label class="input-label">Short Description of Sighting</label>
+          <textarea class="input-field" id="shortDesc" rows="4" placeholder="Example: Spotted the individual entering a white SUV near the metro station."></textarea>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Estimated Time</label>
+          <input type="time" class="input-field" id="sightTime">
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary big" style="flex:1" onclick="continueToFull()">Continue to full report →</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const selectedId = localStorage.getItem("selectedSuspect");
+    if (!selectedId) window.location.href = "/wanted";
+
+    async function loadSuspect() {
+      const r = await fetch("/api/suspects");
+      const suspects = await r.json();
+      const s = suspects.find(x => x.id === selectedId);
+      
+      if (!s) {
+        window.location.href = "/wanted";
+        return;
+      }
+
+      document.getElementById("suspectSidebar").innerHTML = `
+        <div class="suspect-preview-card">
+          <div class="preview-avatar" style="background:${s.avatar_color}">${s.initials}</div>
+          <div class="preview-name">${s.name}</div>
+          <div class="preview-crime">${s.crime_type}</div>
+          <div class="preview-row"><span>Last Seen</span><b>${s.last_seen}</b></div>
+          <div class="preview-row"><span>Risk Level</span><b class="${s.risk_level.toLowerCase()}">${s.risk_level}</b></div>
+          <div class="preview-row"><span>Status</span><b>${s.status}</b></div>
+        </div>
+      `;
+
+      // Pre-fill time
+      const now = new Date();
+      document.getElementById("sightTime").value = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function continueToFull() {
+      // Store initial text if needed, then move to report
+      localStorage.setItem("initialReportText", document.getElementById("shortDesc").value);
+      window.location.href = "/report";
+    }
+
+    loadSuspect();
+  </script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+[
+  {
+    "id": "rajan",
+    "name": "Rajan Mehta",
+    "age": 34,
+    "crime_type": "UPI Fraud / Cyber Fraud",
+    "risk_level": "HIGH",
+    "status": "Absconding",
+    "last_seen": "Bengaluru City Railway Station",
+    "last_seen_time": "28 Jan 2025, 23:45",
+    "zone_id": "koramangala",
+    "base_tip_count": 12,
+    "avatar_color": "#10b981",
+    "initials": "RM",
+    "movements": [
+      {
+        "time": "20:10",
+        "place": "Koramangala 5th Block",
+        "coords": [
+          12.9352,
+          77.6245
+        ]
+      },
+      {
+        "time": "20:55",
+        "place": "HSR Layout Sector 2",
+        "coords": [
+          12.9116,
+          77.6446
+        ]
+      },
+      {
+        "time": "21:40",
+        "place": "BTM Layout 2nd Stage",
+        "coords": [
+          12.9166,
+          77.6101
+        ]
+      },
+      {
+        "time": "22:20",
+        "place": "Whitefield Main Road",
+        "coords": [
+          12.9698,
+          77.75
+        ]
+      },
+      {
+        "time": "23:10",
+        "place": "Marathahalli Bridge",
+        "coords": [
+          12.9591,
+          77.6974
+        ]
+      },
+      {
+        "time": "23:45",
+        "place": "Bengaluru City Railway Station",
+        "coords": [
+          12.9784,
+          77.571
+        ]
+      }
+    ],
+    "predicted_location": {
+      "place": "MG Road / Brigade Road Junction",
+      "coords": [
+        12.975,
+        77.605
+      ],
+      "confidence": 82,
+      "reasoning": "Suspect shows cyclic 3-day pattern returning to MG Road corridor. 3 public tips support this prediction.",
+      "eta": "29 Jan 2025, 09:30"
+    },
+    "hotspots": [
+      {
+        "coords": [
+          12.9352,
+          77.6245
+        ],
+        "intensity": 0.9
+      },
+      {
+        "coords": [
+          12.9116,
+          77.6446
+        ],
+        "intensity": 0.7
+      },
+      {
+        "coords": [
+          12.9166,
+          77.6101
+        ],
+        "intensity": 0.85
+      },
+      {
+        "coords": [
+          12.9591,
+          77.6974
+        ],
+        "intensity": 0.6
+      },
+      {
+        "coords": [
+          12.975,
+          77.605
+        ],
+        "intensity": 1.0
+      }
+    ],
+    "zone_polygon": [
+      [
+        12.97,
+        77.59
+      ],
+      [
+        12.97,
+        77.66
+      ],
+      [
+        12.89,
+        77.66
+      ],
+      [
+        12.89,
+        77.59
+      ]
+    ],
+    "alerts": [
+      {
+        "time": "23:50",
+        "level": "verified",
+        "text": "Suspect spotted at Railway Station"
+      },
+      {
+        "time": "23:50",
+        "level": "critical",
+        "text": "Suspect spotted at Railway Station"
+      },
+      {
+        "time": "18:25",
+        "level": "warning",
+        "text": "Suspect left BTM Layout premises"
+      },
+      {
+        "time": "14:15",
+        "level": "critical",
+        "text": "Suspect absconding from Yelahanka Bus Stand"
+      },
+      {
+        "time": "23:50",
+        "level": "critical",
+        "text": "Suspect spotted at Railway Station"
+      },
+      {
+        "time": "18:25",
+        "level": "warning",
+        "text": "Suspect left BTM Layout premises"
+      },
+      {
+        "time": "14:15",
+        "level": "critical",
+        "text": "Suspect absconding from Yelahanka Bus Stand"
+      }
+    ],
+    "accomplices": [
+      {
+        "name": "Deepak Verma",
+        "role": "Money Mule — Koramangala"
+      }
+    ]
+  },
+  {
+    "id": "priya",
+    "name": "Priya Nair",
+    "age": 29,
+    "crime_type": "Phishing / Social Engineering",
+    "risk_level": "MEDIUM",
+    "status": "Arrested",
+    "last_seen": "Hebbal Flyover",
+    "last_seen_time": "28 Jan 2025, 22:10",
+    "zone_id": "hebbal",
+    "base_tip_count": 2,
+    "avatar_color": "#3b82f6",
+    "initials": "PN",
+    "movements": [
+      {
+        "time": "18:00",
+        "place": "Nagawara Junction",
+        "coords": [
+          13.042,
+          77.623
+        ]
+      },
+      {
+        "time": "19:15",
+        "place": "RT Nagar Main",
+        "coords": [
+          13.022,
+          77.597
+        ]
+      },
+      {
+        "time": "20:30",
+        "place": "Sanjay Nagar",
+        "coords": [
+          13.0339,
+          77.5797
+        ]
+      },
+      {
+        "time": "21:20",
+        "place": "Hebbal Lake",
+        "coords": [
+          13.047,
+          77.591
+        ]
+      },
+      {
+        "time": "22:10",
+        "place": "Hebbal Flyover",
+        "coords": [
+          13.0358,
+          77.597
+        ]
+      }
+    ],
+    "predicted_location": {
+      "place": "Manyata Tech Park Gate 2",
+      "coords": [
+        13.047,
+        77.621
+      ],
+      "confidence": 67,
+      "reasoning": "Pattern matches previous phishing call clusters near IT parks during 09-11 AM window.",
+      "eta": "29 Jan 2025, 10:15"
+    },
+    "hotspots": [
+      {
+        "coords": [
+          13.042,
+          77.623
+        ],
+        "intensity": 0.7
+      },
+      {
+        "coords": [
+          13.0339,
+          77.5797
+        ],
+        "intensity": 0.5
+      },
+      {
+        "coords": [
+          13.047,
+          77.591
+        ],
+        "intensity": 0.8
+      },
+      {
+        "coords": [
+          13.047,
+          77.621
+        ],
+        "intensity": 0.95
+      }
+    ],
+    "zone_polygon": [
+      [
+        13.08,
+        77.55
+      ],
+      [
+        13.08,
+        77.65
+      ],
+      [
+        12.99,
+        77.65
+      ],
+      [
+        12.99,
+        77.55
+      ]
+    ],
+    "alerts": [
+      {
+        "time": "22:15",
+        "level": "warning",
+        "text": "Phishing SMS cluster detected — Hebbal"
+      },
+      {
+        "time": "20:40",
+        "level": "verified",
+        "text": "Suspect ID matched on CCTV — Sanjay Nagar"
+      },
+      {
+        "time": "19:00",
+        "level": "warning",
+        "text": "Cross-jurisdiction movement to RT Nagar"
+      }
+    ],
+    "accomplices": [
+      {
+        "name": "Anil Kumar",
+        "role": "Call Center Operator — Hebbal"
+      }
+    ]
+  },
+  {
+    "id": "arjun",
+    "name": "Arjun Das",
+    "age": 41,
+    "crime_type": "SIM Swap / Identity Theft",
+    "risk_level": "HIGH",
+    "status": "Absconding",
+    "last_seen": "Yelahanka Bus Stand",
+    "last_seen_time": "28 Jan 2025, 14:15",
+    "zone_id": "yelahanka",
+    "base_tip_count": 3,
+    "avatar_color": "#f59e0b",
+    "initials": "AD",
+    "movements": [
+      {
+        "time": "10:00",
+        "place": "Bagalur Cross",
+        "coords": [
+          13.139,
+          77.651
+        ]
+      },
+      {
+        "time": "11:30",
+        "place": "Jakkur Aerodrome",
+        "coords": [
+          13.081,
+          77.606
+        ]
+      },
+      {
+        "time": "12:45",
+        "place": "Thanisandra North",
+        "coords": [
+          13.064,
+          77.631
+        ]
+      },
+      {
+        "time": "13:30",
+        "place": "Yelahanka New Town",
+        "coords": [
+          13.105,
+          77.595
+        ]
+      },
+      {
+        "time": "14:15",
+        "place": "Yelahanka Bus Stand",
+        "coords": [
+          13.1007,
+          77.5963
+        ]
+      }
+    ],
+    "predicted_location": {
+      "place": "Kempegowda International Airport Approach",
+      "coords": [
+        13.1986,
+        77.7066
+      ],
+      "confidence": 91,
+      "reasoning": "Absconding pattern + last 4 SIM swaps geo-locate to airport corridor. High flight risk.",
+      "eta": "29 Jan 2025, 06:00"
+    },
+    "hotspots": [
+      {
+        "coords": [
+          13.139,
+          77.651
+        ],
+        "intensity": 0.6
+      },
+      {
+        "coords": [
+          13.081,
+          77.606
+        ],
+        "intensity": 0.7
+      },
+      {
+        "coords": [
+          13.105,
+          77.595
+        ],
+        "intensity": 0.85
+      },
+      {
+        "coords": [
+          13.1986,
+          77.7066
+        ],
+        "intensity": 1.0
+      }
+    ],
+    "zone_polygon": [
+      [
+        13.16,
+        77.55
+      ],
+      [
+        13.16,
+        77.66
+      ],
+      [
+        13.05,
+        77.66
+      ],
+      [
+        13.05,
+        77.55
+      ]
+    ],
+    "alerts": [
+      {
+        "time": "14:20",
+        "level": "critical",
+        "text": "Suspect absconding from Yelahanka Bus Stand"
+      },
+      {
+        "time": "13:35",
+        "level": "warning",
+        "text": "Suspect spotted boarding KIA shuttle"
+      },
+      {
+        "time": "12:50",
+        "level": "verified",
+        "text": "Cross-jurisdiction alert — heading north"
+      }
+    ],
+    "accomplices": [
+      {
+        "name": "Suresh Pillai",
+        "role": "Document Forger — Yelahanka"
+      }
+    ]
+  }
+]
